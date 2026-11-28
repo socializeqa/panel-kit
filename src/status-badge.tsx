@@ -25,8 +25,8 @@ export function Chip({
   );
 }
 
-// The little tabular count that rides folder headers, rooms and tab labels —
-// one shape instead of the ~14 hand-rolled copies Elite Touch's audit found.
+// The little tabular count that rides folder headers, rooms and tab labels,
+// in one shape.
 export function CountPill({ value, className }: { value: number | string; className?: string }) {
   return (
     <span

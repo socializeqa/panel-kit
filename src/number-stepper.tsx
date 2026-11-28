@@ -62,7 +62,7 @@ export function NumberStepper({
   max?: number;
   /** Extra classes on the box — a JoinedRow passes the edge rounding. */
   className?: string;
-  /** What an empty box shows — "Any" where empty means no limit (Señorritas). */
+  /** What an empty box shows — "Any" where empty means no limit. */
   placeholder?: string;
   /** The figure's name for screen readers ("Size 52 in stock"), in place of the unit. */
   label?: string;

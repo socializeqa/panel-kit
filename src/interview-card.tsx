@@ -25,7 +25,7 @@ export interface BookedInterview {
   startsAt: string;
   endsAt: string;
   where?: string | null;
-  /** Who sits in it, in words: "Damine and Hussain". */
+  /** Who sits in it, in words: "Sara and Omar". */
   withWhom?: string | null;
   /** They said yes (a tap on the invitation, or the office marked it). */
   confirmed: boolean;

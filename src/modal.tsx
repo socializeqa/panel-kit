@@ -16,8 +16,8 @@ import { Eyebrow, FormBar } from "./record";
 import { useDrag } from "./use-drag";
 
 // The panel's ONE gate before a consequential tap — Delete, Cancel, Revise,
-// Approve & sign all wear it; only the words change (Damine, 24 Aug 2026: one
-// component across the panel, never a second grammar). `consequences` are the
+// Approve & sign all wear it; only the words change, never a second grammar.
+// `consequences` are the
 // "what happens next" lines, at most a handful; `tone` turns the button to the
 // brand for a constructive act (the default danger is for removals).
 // `children` seats anything the decision needs first — a reason, a signature.

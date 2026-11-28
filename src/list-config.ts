@@ -3,9 +3,9 @@
 // header's controls draw from it, and the list page validates its params
 // against the same object with resolveSort and resolvePage.
 //
-// Elite Touch's types (lib/admin/list-config.ts) with Señorritas' additions:
-// a choice with several answers, a number range, a list with a fallback
-// answer, and a list ordered by a named choice instead of a column.
+// Besides a single choice: a choice with several answers, a number range, a
+// list with a fallback answer, and a list ordered by a named choice instead of
+// a column.
 
 export interface Option {
   value: string;
@@ -19,8 +19,8 @@ export interface SortOption extends Option {
   type?: "date" | "amount" | "text" | "order";
   /** The direction's two words, when the column's type doesn't say it. */
   words?: { desc: string; asc: string };
-  /** The capability a person needs to sort by this — Elite Touch withholds
-   *  its money columns from someone who can't see amounts. */
+  /** The capability a person needs to sort by this — a money column stays
+   *  hidden from someone who can't see amounts. */
   cap?: string;
 }
 

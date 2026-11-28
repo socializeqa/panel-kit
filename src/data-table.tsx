@@ -24,8 +24,8 @@ export interface Column<T> {
    */
   priority?: "high" | "medium" | "low";
   /** false leaves the column out of the phone card — a detail the row's
-   *  drawer repeats — so a phone shows more than one record at a time
-   *  (Señorritas). The table keeps every column either way. */
+   *  drawer repeats — so a phone shows more than one record at a time.
+   *  The table keeps every column either way. */
   card?: boolean;
   /** In the phone rows layout the header isn't drawn, so a bare figure says
    *  nothing. true puts the header before the value there ("Visits 1"). */
@@ -71,10 +71,9 @@ export function DataTable<T>({
   fill?: boolean;
   // A footer with the record range and previous / next.
   pagination?: TablePagination;
-  // How a phone shows the list: "cards" is Elite Touch's stacked card; "rows"
-  // is two tight lines a row — the title, then the card columns on one line —
-  // for a screen where the staff need seven records, not two (Señorritas'
-  // host stand, Damine, 23 Sep 2026).
+  // How a phone shows the list: "cards" is the stacked card; "rows" is two
+  // tight lines a row — the title, then the card columns on one line — for a
+  // screen where the staff need seven records, not two (a host stand).
   phoneLayout?: "cards" | "rows";
 }) {
   if (rows.length === 0) {
@@ -170,9 +169,9 @@ export function DataTable<T>({
                 className={cn(
                   // A card has room a table cell does not, so the cells'
                   // `truncate` is lifted here: the line wraps instead of being
-                  // cut (Damine, 26 Aug 2026: "no squeezes").
+                  // cut.
                   PANEL_SHELL,
-                  // Compact on a phone: three records to a screen was too few (Damine, 10 Oct 2026: "cards for mobile are too big").
+                  // Compact on a phone: three records to a screen is too few.
                   "border-ink/[0.08] px-3.5 py-2.5",
                   "[&_.truncate]:overflow-visible [&_.truncate]:whitespace-normal",
                   rowClassName?.(row),

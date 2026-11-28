@@ -2,8 +2,7 @@ import Link from "next/link";
 import { cn } from "./cn";
 
 // The clickable record row — a label cluster at the start, a meta cluster at
-// the end, a quiet hover. The shape three Elite Touch pages each copy-pasted;
-// this is the one. Wrap rows in RowList so the hover pads bleed to the card
+// the end, a quiet hover. Wrap rows in RowList so the hover pads bleed to the card
 // edge. Server-safe.
 export function RowList({ className, children }: { className?: string; children: React.ReactNode }) {
   return <ul className={cn("-mx-2 flex flex-col", className)}>{children}</ul>;

@@ -4,8 +4,8 @@ import { pageHrefBuilder, resolveSort, type ListConfig } from "../src/list-confi
 import { foldPath, isItemActive, roomFor, type NavGroup } from "../src/nav";
 import { resolvePageAdaptive, rowsFromCookie, rowsFromValue } from "../src/page-size";
 
-// Señorritas' nav and page-size tests, on a panel that lives under /admin
-// beside a website — the harder of the two address shapes.
+// The nav and page-size rules on a panel that lives under /admin beside a
+// website — the harder of the two address shapes.
 const NAV: NavGroup[] = [
   { label: "Overview", items: [{ href: "/admin", label: "Dashboard", Icon: LayoutDashboard }] },
   { label: "Operations", items: [{ href: "/admin/reservations", label: "Reservations", Icon: CalendarCheck }] },
@@ -47,7 +47,7 @@ describe("isItemActive", () => {
   });
 });
 
-describe("foldPath — Elite Touch's older /admin links on its own host", () => {
+describe("foldPath — older /admin links on a panel's own host", () => {
   it("folds the old prefix away, and leaves the short form alone", () => {
     expect(foldPath("/admin/quotes/12", "/admin")).toBe("/quotes/12");
     expect(foldPath("/admin", "/admin")).toBe("/");

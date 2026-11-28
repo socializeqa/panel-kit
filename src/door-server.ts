@@ -3,12 +3,10 @@ import { after } from "next/server";
 import { loginWords, readLogin, waitWords, type LinkState, type Login } from "./staff-door";
 import { fill, type Translate } from "./translate";
 
-// The server half of every panel's door (Damine, 7 Oct 2026: "a premium login
-// page ... with phone or username or mobile number, remember me, forget
-// password and magic link ... unified for all our customers"). What used to be
-// X Capital's own (its login actions, staff-login.ts and the confirm route) is
-// here once; a panel hands in its own database, sign-in server and mail, and
-// wraps the actions in its own "use server" file. The rules for what was typed
+// The server half of every panel's door: sign-in by email, mobile or
+// username, remember me, a forgotten password and a sign-in link, the same
+// for every panel. A panel hands in its own database, sign-in server and
+// mail, and wraps the actions in its own "use server" file. The rules for what was typed
 // are staff-door.ts, so the forms and the server never disagree.
 
 /** A login found behind what was typed. `mailable` is false for a mobile-only or username-only login with no real inbox. */

@@ -99,7 +99,7 @@ const block = (selector: string) => {
   if (start < 0) throw new Error(`${selector} missing from kit.css`);
   return css.slice(start, css.indexOf("\n}", start));
 };
-// Both dark rules share the panel-only selector (0.1.1); pick one by what it holds.
+// Both dark rules share the panel-only selector; pick one by what it holds.
 const DARK = ".kit.dark,\n.dark .kit";
 const darkBlock = (holding: string) => {
   for (let start = css.indexOf(`\n${DARK} {`); start >= 0; start = css.indexOf(`\n${DARK} {`, start + 1)) {

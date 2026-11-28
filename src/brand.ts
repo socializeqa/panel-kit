@@ -6,9 +6,8 @@ import type { CSSProperties } from "react";
  * as words on a light page, and a bright one that reads on the dark. All pure
  * maths, so a panel never ships an unreadable button.
  *
- * Socialize's lib/accent.ts (brandStyle), which has kept the client portals
- * readable since September 2026, renamed for the kit: brandVars(hex) returns
- * the variables an app stamps on <html class="kit">, and kit.css reads them.
+ * brandVars(hex) returns the variables an app stamps on <html class="kit">,
+ * and kit.css reads them.
  */
 
 /** Socialize's lime — what a panel wears until it stamps its own colour. */

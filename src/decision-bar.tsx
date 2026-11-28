@@ -14,8 +14,6 @@ export const DecisionMenuClose = createContext<() => void>(() => {});
 // arms it (the words swap to the confirm text), the second fires — a dialog
 // can't live inside a menu that closes on an outside click, but a destructive
 // act still must not fire on one stray click.
-// (Elite Touch's file also carries its journeys' turn vocabulary; the kit
-// takes only the menu row every ⋯ menu is built from.)
 export function DecisionItem({
   children,
   onClick,

@@ -6,7 +6,7 @@ import { cn } from "./cn";
 import { usePanelT } from "./panel-provider";
 
 // A room's views as words on a soft track, with a white pill that slides to
-// the one open (Inception's calendar, tasks and front desk). Every tab is as
+// the one open (a calendar, tasks and a front desk). Every tab is as
 // wide as the widest, so the pill's slide is pure CSS. When the row is wider
 // than the screen it scrolls: the hidden side fades out so the row reads as
 // "there's more", and the open tab is brought into view.

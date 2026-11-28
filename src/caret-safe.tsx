@@ -8,7 +8,7 @@ import { useLayoutEffect, useRef } from "react";
 // the caret. These remember the selection on every interaction and restore it
 // after a render if it drifted, so the cursor stays where you put it. IME
 // composition (Arabic, handwriting) is left alone — restoring mid-compose
-// breaks input. Elite Touch's report editor, where it was found.
+// breaks input.
 
 function useCaret<T extends HTMLInputElement | HTMLTextAreaElement>() {
   const ref = useRef<T | null>(null);

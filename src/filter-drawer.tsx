@@ -41,7 +41,7 @@ function activeFilterCount(sections: FilterSection[], params: URLSearchParams): 
 }
 
 // More than six answers go to a grid of at most six a row — balanced, so seven
-// read four and three rather than six and one alone (Señorritas).
+// read four and three rather than six and one alone.
 function gridColumns(count: number): number | undefined {
   return count > 6 ? Math.ceil(count / Math.ceil(count / 6)) : undefined;
 }
@@ -111,7 +111,7 @@ function ChoiceSection({
   );
 }
 
-// A number range (Señorritas' guest ages): two steppers fused, either end left
+// A number range (a guest's age): two steppers fused, either end left
 // empty for "no limit". Posted as <param>_min / <param>_max.
 function NumberRangeSection({
   label,
@@ -393,8 +393,8 @@ export function FilterDrawer({
                 )}
                 {/* Sorting lives here too — narrowing a list and ordering it
                     are one thought, so they are one panel. A list ordered by a
-                    named choice instead (Señorritas' staff app: "soonest
-                    first") has no columns, and no column picker. */}
+                    named choice instead ("soonest first") has no columns,
+                    and no column picker. */}
                 {sorts.length > 0 ? (
                   <SortSection
                     sorts={sorts}

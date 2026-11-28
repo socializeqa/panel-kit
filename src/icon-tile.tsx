@@ -6,8 +6,7 @@ export type { TileSize, TileTone };
 // The one glyph square. Every icon that sits in a tinted tile — a section's
 // head, a band's badge, a stat cell, the drawer's room mark — is this, and
 // the TILE sizes the glyph: whatever size the caller's <Icon size={…}> asked
-// for, the tile's own rule wins (Elite Touch's audit of 25 Aug 2026 measured
-// 28/32/36 squares wearing 14/15/16/17 glyphs across one drawer).
+// for, the tile's own rule wins, so one drawer never mixes glyph sizes.
 // Server-safe on purpose — record details compose it with server actions.
 export function IconTile({
   size = "sm",

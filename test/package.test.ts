@@ -34,8 +34,8 @@ describe("package.json exports", () => {
   });
 
   // A git dependency with any of these makes npm run a full install of the
-  // package's own dev tools inside the app's install — it kept Elite Touch's
-  // CI red in September 2026 (team-kit v1.2.1).
+  // package's own dev tools inside the app's install, where a new major of
+  // one of them can turn the app's CI red.
   it("has no script an install would run", () => {
     for (const script of ["build", "prepare", "prepack", "postinstall", "install", "preinstall"]) {
       expect(pkg.scripts[script], `"${script}" script`).toBeUndefined();

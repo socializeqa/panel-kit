@@ -18,8 +18,6 @@ import { SeatStrip } from "./seat-strip";
 // added and then cancelled never reaches the website. While photos are on
 // their way the record's Save waits. Each photo carries its seats: make it
 // the cover, move it earlier or later, take it off.
-// Born in X Capital's properties (Sep 2026) and copied into Lucce's pieces
-// (26 Oct 2026); one part for both from here.
 
 const HOLD = "The photos are still uploading. Save once they are in.";
 

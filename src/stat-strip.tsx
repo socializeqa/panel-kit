@@ -8,10 +8,9 @@ import { cn } from "./cn";
 // Space-driven, never per-device: as many cells as fit at 220px each, and a
 // cell that would go below that wraps to a second row instead of squeezing its
 // label onto two lines. The hairlines are the 1px gap showing the tinted
-// backdrop through, which stays right however the cells wrap (Elite Touch,
-// 26 Aug 2026: "no squeezes, clean on all devices").
+// backdrop through, which stays right however the cells wrap.
 //
-// `tight` (Señorritas) lets a cell go down to 150px, for strips whose labels
+// `tight` lets a cell go down to 150px, for strips whose labels
 // are one short word — on a phone two cells sit side by side.
 export function StatStrip({ children, className, tight = false }: { children: React.ReactNode; className?: string; tight?: boolean }) {
   return (

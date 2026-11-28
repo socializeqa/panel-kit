@@ -17,7 +17,7 @@ function storageKeyFor(explicit: string | undefined, area: HTMLTextAreaElement |
 }
 
 /**
- * The panel's one writing-area behaviour (Elite Touch, 24 Aug 2026):
+ * The panel's one writing-area behaviour:
  *
  * - Every box STARTS at the minimum height and grows on its own to fit the
  *   paragraph as text arrives — typed, pasted, or written in by a model.
@@ -28,9 +28,9 @@ function storageKeyFor(explicit: string | undefined, area: HTMLTextAreaElement |
  * - ALL textareas inside move together, so a fused NoteBox pair stays one
  *   height.
  *
- * The grip changes colour on hover and nothing else (Elite Touch eased it on
- * `transition-all` with a hover grow — the house moves only transform and
- * opacity, and never on a hover a phone would fire by tapping).
+ * The grip changes colour on hover and nothing else: no `transition-all` and
+ * no hover grow, since the house moves only transform and opacity, and never
+ * on a hover a phone would fire by tapping.
  */
 export function GrabResize({
   storageKey,

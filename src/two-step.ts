@@ -4,9 +4,8 @@ import { waitWords } from "./staff-door";
 import { fill, type Translate } from "./translate";
 
 // Two-step sign-in for every panel: the password, then six digits from an
-// authenticator app (Supabase Auth's TOTP factors). Born in Socialize's own
-// panel (lib/two-step.ts and its login actions); here once, so a panel hands
-// in its session's client and wraps the actions in its own "use server" file.
+// authenticator app (Supabase Auth's TOTP factors). A panel hands in its
+// session's client and wraps the actions in its own "use server" file.
 // The database is the real wall: a panel's has_capability() refuses a session
 // that owes its code, so a page that forgot to ask still shows nothing.
 
@@ -64,7 +63,7 @@ type Verdict = { allowed: true } | { allowed: false; waitSeconds: number };
 export type TwoStepDeps = {
   /** The signed-in session's client, or null when nobody is signed in or they aren't on the staff list. */
   client: () => Promise<(MfaClient & { userId: string }) | null>;
-  /** The name the authenticator app shows beside the six digits ("Lucce"). */
+  /** The name the authenticator app shows beside the six digits ("Example Co"). */
   issuer: string;
   /** The wrong-tries counter. Left out, codes are not counted. */
   attempts?: { take: (bucket: string) => Promise<Verdict>; clear: (bucket: string) => Promise<void> };

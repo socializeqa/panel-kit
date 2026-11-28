@@ -9,7 +9,7 @@ export type PageHeaderData = {
   /** A status badge beside the title — the record's state, as in a drawer. */
   badge?: ReactNode;
   /** What this page belongs to, drawn on the subline before the description
-   *  (Elite Touch's job facts on a record page; any app's parent record). */
+   *  (a job's facts on a record page; any app's parent record). */
   context?: ReactNode;
   /** The page's own action, first in the top bar's strip ("Mark all read"). */
   action?: ReactNode;

@@ -9,8 +9,7 @@ import { useDismiss } from "./use-dismiss";
 
 // The header's ⋯ seat that unfolds toward the start into a fused control, the
 // hidden action riding beside it — one object, the danger only once you ask
-// for it (Damine, 23 Aug 2026: "delete must slide left from the dots like the
-// cancel request button"). An outside click or Escape folds it back.
+// for it. An outside click or Escape folds it back.
 // `children` is the revealed button: give it FOLD_ACTION (classes.ts) as its
 // class base.
 export function HeaderFold({ children }: { children: (fold: () => void, revealed: boolean) => ReactNode }) {
@@ -23,8 +22,8 @@ export function HeaderFold({ children }: { children: (fold: () => void, revealed
   return (
     <div ref={ref} className="contents">
       {/* The room opens at once and the action slides in from the dots on
-          transform and opacity (Elite Touch eased the column's width — a
-          layout animation). Folding is instant. --kit-dir sends it the other
+          transform and opacity, never the column's width (a layout
+          animation). Folding is instant. --kit-dir sends it the other
           way in Arabic. */}
       <div className={cn("grid", revealed ? "[grid-template-columns:1fr]" : "[grid-template-columns:0fr]")}>
         <div className="min-w-0 overflow-hidden">

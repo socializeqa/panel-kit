@@ -4,10 +4,9 @@ import { useRouter } from "next/navigation";
 
 // A table row that opens its record when pressed anywhere on it. The first
 // cell's link stays for the keyboard and screen readers; this is the pointer's
-// way in. A stretched link used to do it, but the first cell is pinned for
-// sideways scrolling, which made it the link's frame, so only that one cell
-// opened the record (X Capital's candidates, 4 Oct 2026: pressing a name did
-// nothing). A press on the row's own controls, a text selection, or a press
+// way in. A stretched link cannot do it: the first cell is pinned for
+// sideways scrolling, which makes it the link's frame, so only that one cell
+// would open the record. A press on the row's own controls, a text selection, or a press
 // with a modifier (a new tab) is left alone.
 const OWN = "a, button, input, select, textarea, label, summary, [role='button'], [role='menuitem'], [data-row-own]";
 

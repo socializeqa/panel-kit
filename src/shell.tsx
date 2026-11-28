@@ -23,11 +23,11 @@ import { RowsCalibrator } from "./rows-calibrator";
 import { CountPill } from "./status-badge";
 import { usePanelPathname } from "./use-panel-pathname";
 
-// Elite Touch's shell — the ink rail, the one header, the phone's overlay rail
-// — with everything it was wired to handed in through PanelProvider: the
-// rooms, the logo, who is signed in, the header's own tools (a global search,
-// the bell), a slot under the logo (Señorritas' branch switch) and, for a
-// panel that opts in, the lights.
+// The panel's shell — the ink rail, the one header, the phone's overlay rail
+// — with everything it shows handed in through PanelProvider: the rooms, the
+// logo, who is signed in, the header's own tools (a global search, the bell),
+// a slot under the logo (a branch switch) and, for a panel that opts in, the
+// lights.
 
 function Rail({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePanelPathname();
@@ -69,7 +69,7 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="relative isolate flex h-full flex-col overflow-hidden bg-rail text-on-rail">
       {/* No film-grain here: a blend layer over the full-height, always-visible
-          rail pegged weaker tablet GPUs into a freeze (Elite Touch). The ink
+          rail pegs weaker tablet GPUs into a freeze. The ink
           and this glow carry the surface on their own — the accent as light,
           never as paint. */}
       <div
@@ -182,7 +182,7 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
         </nav>
 
         {/* The panel's own guide, named in words where everyone looks for it
-            (X Capital, 4 Oct 2026: a "?" glyph alone at the foot went unseen),
+            (a "?" glyph alone at the foot goes unseen),
             lit like a room while it is open. */}
         {help ? (
           <Link
@@ -301,7 +301,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {/* The top bar: the page's title on the start, the shared tools on
                 the end; on every page. A near-solid ground instead of a
                 backdrop blur: re-blurring a sticky bar over scrolling content
-                every frame froze tablets (Elite Touch). */}
+                every frame freezes tablets. */}
             <header className="group/header sticky top-0 z-30 flex min-h-[60px] flex-wrap items-center gap-x-3 gap-y-2 border-b border-ink/10 bg-ground/95 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] sm:px-6 lg:px-8 print:hidden">
               <button
                 type="button"
@@ -361,8 +361,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   -1px overlap fuses the borders. When the title and the strip
                   don't fit one line (a phone, a room with many tools), the
                   strip steps down to a line of its own at the end and the
-                  title stays whole ("Candidates" read "C…" at 400px, Damine,
-                  10 Oct 2026). */}
+                  title stays whole, never cut to "C…" on a phone. */}
               <div className="ms-auto flex shrink-0 items-center overflow-hidden rounded-control ps-px [&_.seat]:-ms-px [&_.seat]:rounded-none">
                 {published?.action ?? null}
                 <Suspense fallback={null}>

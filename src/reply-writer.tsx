@@ -14,8 +14,8 @@ import { usePanelT } from "./panel-provider";
 // it typed, or copy it. Nothing is sent from here: the person's own WhatsApp
 // or mailbox sends it, so the reply comes from a number or address they know.
 // Typing a reply is not an edit of the record it sits beside, so it never
-// marks a drawer unsaved (DirtyExempt, data-dirty-exempt).
-// Born for Lucce's requests (9 languages); any panel with an inbox can use it.
+// marks a drawer unsaved (DirtyExempt, data-dirty-exempt). Any panel with an
+// inbox can use it, in as many languages as it speaks.
 
 export interface ReadyReply {
   key: string;

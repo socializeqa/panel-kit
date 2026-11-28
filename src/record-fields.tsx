@@ -47,8 +47,8 @@ export function Section({
   // Override the body's padding and gap (a card whose body is a list).
   bodyClassName?: string;
   /**
-   * A calm card for a long record read top to bottom (X Capital's candidate
-   * file, Damine's pick of three, 4 Oct 2026): no glyph and no band, a small
+   * A calm card for a long record read top to bottom (a candidate's file):
+   * no glyph and no band, a small
    * grey title with its hint and action across from it, the body right under.
    * Eight banded cards in a row read as noise; these read as one page.
    */
@@ -137,7 +137,7 @@ export function Section({
         )}
         {action}
         {/* The fold chevron always holds the header's end, past any action
-            the section carries (Damine, 24 Aug 2026). */}
+            the section carries. */}
         {collapsible ? (
           <button
             type="button"

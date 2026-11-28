@@ -12,11 +12,9 @@ import type { TwoStepCode, TwoStepStart } from "./two-step";
 // username, asking for a reset link or a sign-in link, and choosing a new
 // password. The look and the words are everyone's; each panel hands in its own
 // server actions (door-server.ts builds them), which keep the rules in
-// staff-door.ts. X Capital's doors, 3 Oct 2026; the username and the sign-in
-// link, 7 Oct 2026, for every panel; Apple's shapes the same day (Damine: "it
-// must be like iPhone iOS"): the fields grouped in one rounded block with their
-// labels inside, an iOS switch, a pill, and DoorSignIn's two ways in behind one
-// sliding control (kit.css, the door).
+// staff-door.ts. The shapes are Apple's: the fields grouped in one rounded
+// block with their labels inside, an iOS switch, a pill, and DoorSignIn's two
+// ways in behind one sliding control (kit.css, the door).
 
 /** A door's server action: the state it was in, the form, the state it is in now. */
 type DoorAction<S> = (state: S, formData: FormData) => Promise<S>;

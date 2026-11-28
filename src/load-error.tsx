@@ -9,7 +9,7 @@ import { usePanelT } from "./panel-provider";
 // A list that failed to load names what failed and offers a retry, instead of
 // leaving a dead red sentence. router.refresh() re-runs the server component,
 // so a passing failure recovers in place; a list that loads in the browser
-// (Señorritas) hands its own `onRetry`.
+// hands its own `onRetry`.
 export function LoadError({ label, detail, onRetry }: { label: string; detail?: string | null; onRetry?: () => void }) {
   const t = usePanelT();
   const router = useRouter();

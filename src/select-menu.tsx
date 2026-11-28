@@ -88,9 +88,9 @@ export function SelectMenu({
   );
 
   // The form posts the DOMAIN value, never Radix's sentinel: Radix's own
-  // hidden select would post "__none__" for an empty option, and a server read
-  // it as a bogus id ("Invalid folder." on every top-level shelf, Elite Touch,
-  // 26 Aug 2026). So the name rides our own hidden input, fed by the value this
+  // hidden select would post "__none__" for an empty option, and a server
+  // reads it as a bogus id. So the name rides our own hidden input, fed by the
+  // value this
   // menu actually holds — controlled or not.
   const [inner, setInner] = useState<string>(value ?? defaultValue ?? "");
   const current = value !== undefined ? value : inner;

@@ -45,8 +45,8 @@ const under = (path: string, base: string) =>
   base === "/" || path === base || path.startsWith(`${base}/`);
 
 // A panel page is any page under the panel's base but its doors in (sign in,
-// set a password). Elite Touch's panel owns a whole host; Señorritas' lives
-// under /admin beside the website.
+// set a password). One panel owns a whole host; another lives under /admin
+// beside the website.
 function isPanelPage(u: URL, host: Host): boolean {
   if (u.origin !== window.location.origin || !under(u.pathname, host.base)) return false;
   const inner = host.base === "/" ? u.pathname : u.pathname.slice(host.base.length) || "/";

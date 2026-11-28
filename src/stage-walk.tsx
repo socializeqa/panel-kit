@@ -11,7 +11,7 @@ type Step = { value: string; label: string };
 // way out (rejected, lost) sits apart at the end. With `onPick` each point is
 // a button that moves the record there; the app decides what a pick means
 // (a hire or a rejection can ask first). Labels are short: the walk has to
-// fit a drawer, and a phone. X Capital's candidate file, 4 Oct 2026.
+// fit a drawer, and a phone.
 export function StageWalk({
   steps,
   current,

@@ -7,10 +7,9 @@ import { Eyebrow } from "./record";
 import { tx } from "./tx";
 
 // The stat tile: a label, an icon, one big tabular figure, an optional line of
-// context. `accent` marks a good number with an ok hairline on top (Elite
-// Touch's prop name, kept so a room moves over unchanged); `danger` frames a
-// number that needs attention. `href` draws the same frame as a link.
-// `control` (Señorritas) seats a small live control at the end of a strip
+// context. `accent` marks a good number with an ok hairline on top; `danger`
+// frames a number that needs attention. `href` draws the same frame as a link.
+// `control` seats a small live control at the end of a strip
 // cell — the online-booking switch — so a fact and the one thing you do about
 // it share a cell.
 export function StatTile({

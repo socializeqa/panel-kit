@@ -3,10 +3,10 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { cn } from "../src/cn";
 
-// Moving X Capital (30 September 2026) found three places where kit.css
-// reached past the panel into the app's own website: the strong ease-out set
-// app-wide, a shadow-lift that clashed with the site's own, and dark values
-// that switched on any .dark element. These hold the line.
+// Three ways kit.css could reach past the panel into the app's own website:
+// the strong ease-out set app-wide, a shadow-lift that clashes with the
+// site's own, and dark values that switch on any .dark element. These hold
+// the line.
 const css = readFileSync(fileURLToPath(new URL("../kit.css", import.meta.url)), "utf8");
 const block = (name: string) => css.slice(css.indexOf(name), css.indexOf("\n}", css.indexOf(name)));
 

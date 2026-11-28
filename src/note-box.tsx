@@ -4,8 +4,8 @@ import { CaretTextarea } from "./caret-safe";
 import { Eyebrow } from "./record";
 
 // A writing box with an optional caption ABOVE it — a small column head in the
-// eyebrow voice, never inside the field (a chip in the corner once sat on top
-// of the writing; Damine, 24 Aug 2026). A fused pair in a JoinedRow reads as
+// eyebrow voice, never inside the field, where a chip in the corner would sit
+// on top of the writing. A fused pair in a JoinedRow reads as
 // two headed columns. It draws no grab bar of its own: the caller wraps it
 // (or the JoinedRow) in GrabResize, which drags every textarea inside together
 // and remembers the height. For one long text use Textarea, which carries its

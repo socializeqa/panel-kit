@@ -9,12 +9,11 @@ import { usePanel } from "./panel-provider";
 import { usePanelPathname } from "./use-panel-pathname";
 
 // The top bar's create action: the right words for the list on screen, and
-// only for a person allowed to create there. X Capital's settings-driven
-// button — one entry per list (PanelProvider `create`), where Elite Touch and
-// Señorritas each hard-wired a table of their own lists into the kit. An entry
+// only for a person allowed to create there: one entry per list
+// (PanelProvider `create`), so the kit holds no list of an app's. An entry
 // with an href links to its create page; one without opens `?r=new` on the
 // list itself, keeping the list's filters (a room that opens its drawers on
-// the list, as Señorritas' do).
+// the list).
 export function NewRecordButton() {
   const pathname = usePanelPathname();
   const params = useSearchParams();

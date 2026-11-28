@@ -15,9 +15,9 @@ const OTHER = "__other__";
  * What the box beside "Others" shows: what the office typed, character for
  * character, even when the text is also a word on the list ("Owner", or the
  * start of "Owner's representative"). Emptying the box for any listed word
- * made the next key start the word over, so "Owner's representative" was
- * saved as "'s representative". The one listed word the box leaves out is a
- * caller's stand-in that nobody typed (Elite Touch's people editor hands a
+ * would make the next key start the word over, saving "Owner's
+ * representative" as "'s representative". The one listed word the box leaves
+ * out is a caller's stand-in that nobody typed (a people editor that hands a
  * blank designation back as "Representative").
  */
 export function othersBoxText(value: string, preset: boolean, typed: string): string {
@@ -25,8 +25,8 @@ export function othersBoxText(value: string, preset: boolean, typed: string): st
 }
 
 /**
- * A dropdown whose "Others" really means something (Elite Touch, 28 Jul
- * 2026). The listed options stay one tap away; picking "Others — type your
+ * A dropdown whose "Others" really means something. The listed options stay
+ * one tap away; picking "Others — type your
  * own" opens a text box, and what's typed IS the saved value — no second
  * column, no code word. A record that already carries its own word opens with
  * the box filled, because the value isn't on the list.
@@ -84,7 +84,7 @@ export function OtherSelect({
 
   // Other mode splits the cell in two on the SAME line — the list (now
   // reading "Others") beside the box for the word, fused. Stacking the box
-  // underneath broke every JoinedRow it sat in.
+  // underneath would break every JoinedRow it sits in.
   return (
     <div className={cn("grid min-w-0", mode && "grid-cols-2")}>
       {name ? <input type="hidden" name={name} value={value} /> : null}

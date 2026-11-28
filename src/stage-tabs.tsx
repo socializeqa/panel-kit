@@ -24,13 +24,11 @@ const DOT = { ok: "bg-ok", danger: "bg-danger" } as const;
 // and keeps the list's other filters; the one in force is washed and marked.
 // It replaces a row of figures: the stages ARE the figures. Too many for the
 // screen, it scrolls sideways rather than squeeze a name onto two lines.
-// X Capital's candidates, 4 Oct 2026 (Damine: "i dont see phases").
 //
 // With `home`, the list opens on the records still in play (a hiring list's
 // Active: everyone not hired or let go), as the strip's first cell; All
-// moves to the end, after the ways out, under `allValue`. The way the big
-// hiring tools open (Socialize, 18 Oct 2026: "the rejected application
-// keep appearing").
+// moves to the end, after the ways out, under `allValue`, so the people
+// already let go stay out of the way. The way the big hiring tools open.
 export function StageTabs({
   steps,
   exits = [],

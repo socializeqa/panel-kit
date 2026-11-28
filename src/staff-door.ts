@@ -2,9 +2,8 @@ import { fill, type Translate } from "./translate";
 import { digits } from "@socialize/team-kit/phone";
 
 // How a panel's door reads the person at it, and the password rule every door
-// keeps (X Capital, 3 Oct 2026: staff sign in with their email or their
-// mobile, start on a password the office hands out, and pick their own at the
-// first sign-in). No "use client": the forms and the server actions read the
+// keeps: staff sign in with their email or their mobile, start on a password
+// the office hands out, and pick their own at the first sign-in. No "use client": the forms and the server actions read the
 // same rules, so the door never says yes where the server says no.
 
 /**
@@ -18,7 +17,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /**
  * A username: a letter first, then letters, digits, dots, dashes or
  * underscores, 3 to 32 in all, kept in small letters. The database keeps the
- * same rule (Inception Elite's admin_users.username, 7 Oct 2026).
+ * same rule on its usernames.
  */
 export const USERNAME = /^[a-z][a-z0-9._-]{2,31}$/;
 
@@ -38,7 +37,7 @@ export function staffPhone(raw: string, dial = "974", localLength = 8): string |
 /**
  * What was typed in the door's one box, read as an email, a mobile or, when the
  * panel takes them, a username. A panel that takes no usernames reads words as
- * nothing, as before 7 Oct 2026, so its door never looks one up.
+ * nothing, so its door never looks one up.
  */
 export function readLogin(raw: string, dial = "974", localLength = 8, usernames = false): Login | null {
   const typed = raw.trim();

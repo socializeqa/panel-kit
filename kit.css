@@ -16,7 +16,7 @@
    (src/brand.ts). Everything the kit adds stays inside the panel: shadows
    are shadow-kit-*, the strong ease-out and the dark values apply under
    .kit only, so an app's own website, its own shadow-lift and its own dark
-   theme are untouched (0.1.1, found moving X Capital).
+   theme are untouched.
 
    Components never type a colour. They speak these names, and the names
    flip with the lights.
@@ -98,7 +98,7 @@
   --animate-fade-in: kit-fade-in 160ms var(--ease-out);
   --animate-bar-rise: kit-bar-rise 220ms var(--ease-brand);
   /* A locked form's footer gives a small bounce when the locked fields are
-     tapped. Elite Touch ran it at 350ms; the house ceiling is 300. */
+     tapped, inside the house ceiling of 300ms. */
   --animate-bar-nudge: kit-bar-nudge 260ms var(--ease-out);
 
   /* Floating menus grow a hair from their trigger (the popover sets the
@@ -281,8 +281,8 @@
 
 /* The strong ease-out, for anything entering or answering a press, inside
    the panel only: `ease-out` in the kit means this curve, while the app's
-   website keeps Tailwind's own (X Capital, 30 September 2026: set app-wide,
-   it changed the site's 22 transitions). */
+   website keeps Tailwind's own (set app-wide, it would change every
+   transition on the site). */
 .kit {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -386,8 +386,7 @@
 }
 
 /* ── The door (DoorPage, door-forms) ───────────────────────────
-   Apple's glass (Damine, 7 Oct 2026: "it must be like iPhone iOS"): with a
-   scene, the form floats on one card of glass with round corners, the light
+   Apple's glass: with a scene, the form floats on one card of glass with round corners, the light
    catching its rim and a sheen down its face, over the client's picture. The
    fields stand in one rounded block, each label inside its own row; "Keep me
    signed in" is an iOS switch; the way in is a pill. Without a scene the same
@@ -469,7 +468,7 @@
 
 /* The fields, grouped: one rounded block, a hairline between rows that stops
    short of the edges. Each row is exactly as tall as the Password / Email link
-   control above it (Damine, 7 Oct 2026: "same height"), so the field's name
+   control above it, so the field's name
    is its placeholder and its label is for screen readers. */
 .kit .door-group {
   overflow: hidden;

@@ -13,7 +13,7 @@ import { LockedFields } from "./record-editing";
 import { useToast } from "./toast";
 import { useUnsavedGuard } from "./unsaved-guard";
 
-// The one save model for every editor in the panel (Damine, 23 Aug 2026):
+// The one save model for every editor in the panel:
 // nothing writes until Save is pressed, and nothing is ever lost silently.
 //
 // - Save lights up on the first edit and greys out again once saved. The
@@ -49,7 +49,7 @@ export function RecordForm<R extends ActionResult>({
   className,
 }: {
   /** The save: one per record, create or update decided by `id`. Any async
-   *  function — a server action, or a save from the browser (Señorritas). */
+   *  function — a server action, or a save from the browser. */
   action: (prev: R | null, fd: FormData) => Promise<R>;
   hidden?: Record<string, string>;
   children: React.ReactNode;
@@ -141,8 +141,8 @@ export function RecordForm<R extends ActionResult>({
         ref={formRef}
         // Submitted from onSubmit, not the action prop. React empties every
         // uncontrolled field after an `action` prop's action succeeds, and a
-        // refused save returns rather than throws, so it "succeeds" too: the
-        // typed work vanished under the refusal (Elite Touch, 23 Sep 2026).
+        // refused save returns rather than throws, so it "succeeds" too, and
+        // the typed work would vanish under the refusal.
         // The data is read here, before the save disables the fieldset.
         onSubmit={(e) => {
           e.preventDefault();

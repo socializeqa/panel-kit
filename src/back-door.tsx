@@ -8,9 +8,7 @@ import { useBackTarget } from "./nav-memory";
 import { usePanel } from "./panel-provider";
 import { usePanelPathname } from "./use-panel-pathname";
 
-// Back to the page you came from, as you left it (Elite Touch's owner, 12 Sep
-// 2026: "use the Back function to return to the previous window or the
-// Dashboard, preserving the filter and the list"). It walks the browser's own
+// Back to the page you came from, as you left it. It walks the browser's own
 // history, so the page returns with its filters, its page and its scroll —
 // never rebuilt from a bare link. Page 2 of a list counts as the list. It
 // shows only when a panel page really is behind this one.

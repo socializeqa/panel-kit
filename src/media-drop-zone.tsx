@@ -6,8 +6,8 @@ import { cn } from "./cn";
 import { usePanelT } from "./panel-provider";
 
 // The one place a person adds photos and videos — the same dashed tile
-// wherever it sits, so "add media" reads the same everywhere (Damine, 25 Aug
-// 2026: "still not our unified components"). Full width when there is nothing
+// wherever it sits, so "add media" reads the same everywhere. Full width when
+// there is nothing
 // yet, a quiet square at the end of a grid once media exists. Drag and drop
 // lives here too, with the depth counter that keeps the highlight steady while
 // the pointer crosses children.

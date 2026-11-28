@@ -2,8 +2,8 @@ import { cn } from "./cn";
 import { Eyebrow } from "./record";
 import { tx } from "./tx";
 
-// The inline "label above value" figure — one component for the trio Elite
-// Touch's audit found (a contact's balance, a job's money, payment stats).
+// The inline "label above value" figure — a contact's balance, a job's money,
+// payment stats.
 // Tones: positive and negative for money directions, warn for an outstanding
 // sum, muted for a settled zero.
 export function Figure({

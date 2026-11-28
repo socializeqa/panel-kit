@@ -22,7 +22,7 @@ export function shouldBlurNumberInput(active: ActiveLike | null | undefined, tar
 /**
  * One listener for the whole panel: when the wheel turns over a focused number
  * field, the field blurs and the wheel scrolls the page — a price only ever
- * changes because someone typed it (Elite Touch, dev request 20236b10).
+ * changes because someone typed it.
  * Document-level on purpose: it covers every number input in the panel,
  * shared or raw, including ones written after today.
  */

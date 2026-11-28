@@ -12,14 +12,14 @@ import { usePanelT } from "./panel-provider";
 import { SeatStrip } from "./seat-strip";
 
 // One photo on a record — a menu item's picture, a promotion's cover.
-// Señorritas' piece, built only from the kit: MediaDropZone while there is no
+// Built only from the kit: MediaDropZone while there is no
 // photo, and the photo itself wearing one SeatStrip — view · download ·
 // replace · remove — the row grammar brought onto the picture.
 //
 // The room supplies `upload` (compress, store, return the public URL); this
 // field only holds the URL, so the photo is saved with the record's own Save.
 // Removing or replacing never deletes the old file from storage: two records
-// may share one file (Señorritas' two branches share their menu photos), and
+// may share one file (two branches sharing their menu photos), and
 // a file deleted here would vanish from the other.
 export function PhotoField({
   value,

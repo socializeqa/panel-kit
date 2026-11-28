@@ -9,8 +9,7 @@ import { usePanelT } from "./panel-provider";
 // each segment sharing its borders with the next, the chosen one lit in the
 // brand's soft wash. Single choice (radio) or several (checkbox); controlled
 // (value + onChange, the filter drawer) or posted by a plain form (name +
-// defaultValue). Four copies of this bar lived in Elite Touch before it
-// (Damine, 25 Aug 2026).
+// defaultValue).
 
 /** A pill's glyph in the dress every fused pill wears — quiet until its pill is picked. */
 export function pillGlyph(Icon: LucideIcon): React.ReactNode {
@@ -58,8 +57,8 @@ export function ChoicePills({
   /** The bar is one half of a JoinedRow — drop the radius on that edge. */
   flush?: "start" | "end";
   /** Many answers: a grid of standalone pills, this many a row, instead of one
-   *  fused line. Below sm at most three a row (Señorritas: six across a phone
-   *  cut every word). */
+   *  fused line. Below sm at most three a row: six across a phone cut every
+   *  word. */
   columns?: number;
 } & (Single | Multi)) {
   const t = usePanelT();

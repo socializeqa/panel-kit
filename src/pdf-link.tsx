@@ -9,7 +9,7 @@ import { usePanelT } from "./panel-provider";
 // A link to a paper (a CV, a generated PDF) that always fetches it fresh. Some
 // tablet browsers and built-in PDF viewers keep a PDF they fetched once and
 // show it again without asking the server, so the route's `no-store` can't
-// reach them: an edited document kept showing the old one. A token per click
+// reach them, and an edited document keeps showing the old one. A token per click
 // makes the address new each time, which forces a real fetch.
 //
 // `download` saves the file instead of opening it. The anchor's own

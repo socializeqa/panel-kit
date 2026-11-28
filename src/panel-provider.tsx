@@ -7,14 +7,11 @@ import type { ListConfig } from "./list-config";
 import type { NavGroup } from "./nav";
 
 // ════════════════════════════════════════════════════════════════════════
-// Everything the kit used to be hard-wired to, handed in by the app.
+// Everything the kit needs from the app, handed in once.
 //
-// In Elite Touch the shell imported its rooms from lib/admin/nav, the header
-// its lists from lib/admin/list-config, the + its permissions, the drawer the
-// job line, the phone field its countries. Each app that copied the kit then
-// rewrote those imports, and the copies drifted (X Capital 37 of 58 files
-// identical, Ecole 7 of 64). Here the kit imports nothing of an app's: the
-// app mounts one PanelProvider and the kit reads it.
+// The kit imports nothing of an app's: not its rooms, its lists, its
+// permissions, its job line or its countries. The app mounts one
+// PanelProvider and the kit reads it, so every panel runs the same files.
 //
 // The config holds components and functions (the rooms' icons, `can`, `t`),
 // which can't cross from a server component, so an app builds it in a
@@ -28,12 +25,12 @@ export { fill, translator, type Translate, type Vars } from "./translate";
 /** A status word's colour: the dot on a StatusBadge. */
 export type StatusTone = "ok" | "warn" | "danger" | "info" | "quiet";
 
-/** The + in the top bar for one list (X Capital's settings-driven button). */
+/** The + in the top bar for one list. */
 export interface CreateEntry {
   /** What the + says, in the tooltip and to a screen reader. */
   label: string;
   /** Where it leads. Without one, the + opens `?r=new` on the list itself
-   *  (a room that opens its drawers on the list, as Señorritas' do). */
+   *  (a room that opens its drawers on the list). */
   href?: string;
   /** The capability a person needs to see the + at all. */
   cap?: string;
@@ -58,8 +55,8 @@ export interface PanelHost {
   base?: string;
   /** Pages under `base` that are doors in, not rooms ("/login"). */
   doors?: string[];
-  /** An older prefix that still arrives in links and folds away: Elite Touch's
-   *  panel moved from "/admin/quotes" to its own host's "/quotes". */
+  /** An older prefix that still arrives in links and folds away: a panel
+   *  that moved from "/admin/quotes" to its own host's "/quotes". */
   fold?: string;
 }
 
@@ -74,12 +71,12 @@ export interface PanelConfig {
   /** May the signed-in person do this? Every capability the kit asks about
    *  comes through here. Everyone may do everything by default. */
   can?: (capability: string) => boolean;
-  /** The translator. Plain English by default; Ecole's Arabic plugs in here. */
+  /** The translator. Plain English by default; a panel's own language plugs in here. */
   t?: Translate;
   /** The panel's mark at the top of the rail. */
   logo?: ReactNode;
   /** Where the mark sits on the rail: the start (the default) or the
-   *  centre, for a stacked wordmark like X Capital's. */
+   *  centre, for a stacked wordmark. */
   logoAlign?: "start" | "center";
   /** The mark on the light top bar (a phone, a page with no title). The
    *  rail is dark and the bar is light, so a white rail mark would vanish
@@ -88,7 +85,7 @@ export interface PanelConfig {
   /** Something under the logo — a branch switch. */
   railTop?: ReactNode;
   /** Who is signed in, for the rail's foot. With `href` their name opens
-   *  their own account (a new password, at X Capital). */
+   *  their own account (to set a new password, say). */
   user?: { name: string | null; role?: string; href?: string; /** The tooltip on the name; "Your account" when left out. */ title?: string };
   /** Sign out, from the rail's foot. */
   signOut?: () => void | Promise<void>;
@@ -108,8 +105,8 @@ export interface PanelConfig {
    *  the app puts `.dark` on <html>. Without it the panel stays light. */
   lights?: { dark: boolean; onChange: (dark: boolean) => void };
   /** How a list pages. "server" re-renders the page when the calibrator
-   *  measures a new screenful (Elite Touch); "browser" tells the list through
-   *  useAdaptiveRows instead (Señorritas). */
+   *  measures a new screenful; "browser" tells the list through
+   *  useAdaptiveRows instead. */
   paging?: "server" | "browser";
   /** The phone's bottom bar: the rooms a thumb reaches most, by their path
    *  in `nav` (each keeps its icon, name and capability), with More after
@@ -120,7 +117,7 @@ export interface PanelConfig {
    *  phone starts most, from any room. Each shows only to someone with its
    *  capability; with none left there is no +. */
   quick?: QuickAction[];
-  /** The panel's name as a home-screen app ("Inception"). With it, a phone
+  /** The panel's name as a home-screen app ("Office"). With it, a phone
    *  that isn't running the panel from its home screen is told once, on the
    *  home page, how to put it there — on an iPhone, alerts need it. */
   install?: { name: string };

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { stepperEntry } from "../src/number-stepper";
 
-// The box between − and + takes typing too. Elite Touch could not type half
-// an hour of overtime (14 Sep 2026): the box turned "0." back into "0" on the
-// way, so the point never stayed long enough for the 5.
+// The box between − and + takes typing too, half an hour of overtime
+// included: a box that turns "0." back into "0" on the way never keeps the
+// point long enough for the 5.
 
 /**
  * Type `keys` one by one, the way a browser does: each key lands on what the

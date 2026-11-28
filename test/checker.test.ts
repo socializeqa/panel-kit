@@ -4,8 +4,7 @@ import { checkSource, checkStylesheet, resolveConfig, risenAbove } from "../bin/
 
 // The checker's rules, each shown one break it must catch and one line it
 // must leave alone. A rule that stops catching is a rule that reports green
-// while the thing it guards erodes — Elite Touch's first style guard did,
-// for months.
+// while the thing it guards erodes.
 
 type Finding = { rule: string; line: number };
 const all = resolveConfig({ css: null, rules: { "date-format": true, "date-math": true, "money-format": true, "helper-copy": true, "raw-write": true } });

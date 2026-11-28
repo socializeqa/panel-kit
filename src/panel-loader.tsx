@@ -4,7 +4,7 @@ import { Tx } from "./panel-provider";
 // The one loading state for every surface — a list, a record page, a drawer.
 // Light on purpose: the page's chrome is already there, so the loader only
 // says "a moment" in the house voice, not a sketch of the layout in grey
-// blocks (which read as a broken page; Elite Touch, 23 Aug 2026).
+// blocks, which read as a broken page.
 //
 // A rail-dark tile — the tile a drawer header and a room wear — with a single
 // brand arc tracing round it, and one quiet word underneath.

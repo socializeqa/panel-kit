@@ -15,9 +15,9 @@ import { usePanelPathname } from "./use-panel-pathname";
 // self-corrects: a stale cookie from another layout is re-measured on the
 // next load.
 //
-// A list paged on the server re-renders (router.refresh) — Elite Touch's way;
-// one paged in the browser hears ROWS_EVENT through useAdaptiveRows —
-// Señorritas'. PanelProvider `paging` says which.
+// A list paged on the server re-renders (router.refresh); one paged in the
+// browser hears ROWS_EVENT through useAdaptiveRows. PanelProvider `paging`
+// says which.
 export function RowsCalibrator() {
   const pathname = usePanelPathname();
   const router = useRouter();

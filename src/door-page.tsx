@@ -23,8 +23,7 @@ export type DoorScene = {
 // the very foot a small "Powered by" with Socialize's mark, the same at every
 // client's door. A panel can give its door a scene: its picture (or a drawn
 // ground) fills the screen, and the mark, heading and form sit on one floating
-// card of glass, Apple's way (Damine, 7 Oct 2026: "it must be like iPhone iOS"):
-// round corners, the light catching its rim, the fields grouped in one rounded
+// card of glass, Apple's way: round corners, the light catching its rim, the fields grouped in one rounded
 // block with their labels inside, an iOS switch, a pill button (kit.css,
 // door-card). The glass takes the client's tint. The client's line and
 // "Powered by" share the foot. The logo is the app's, the frame is everyone's.
@@ -45,7 +44,7 @@ export function DoorPage({
   lead?: string;
   children: React.ReactNode;
   foot?: React.ReactNode;
-  /** A display face for the heading only (X Capital's Marcellus), as a
+  /** A display face for the heading only (a brand's serif), as a
    *  CSS font-family. The door is the one place a panel may show its
    *  brand's face; everything past it reads in the panel's own. */
   headingFont?: string;

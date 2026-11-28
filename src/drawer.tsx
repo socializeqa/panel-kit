@@ -27,8 +27,7 @@ export interface DrawerHeaderData {
   actions?: React.ReactNode;
   sub?: string;
   /** What this record belongs to (a child's family, a quote's job), drawn as
-   *  its own full-width row under the title. Ecole's slot, which replaces the
-   *  job line Elite Touch hard-wired here. */
+   *  its own full-width row under the title. */
   context?: React.ReactNode;
   /** The record's rooms as a fused strip beside the title. */
   tabs?: React.ReactNode;
@@ -55,14 +54,13 @@ export function useDrawerHeaderSetter() {
 //    knows to navigate instead of calling close() into the void.
 //  - askThen — a way out the PERSON chose (a Cancel): with unsaved edits it
 //    asks "Discard changes?" first, exactly as Esc, the scrim and the X do,
-//    and runs the action only on Discard. Without edits it just runs. Cancel
-//    used to empty the form before anything could ask (X Capital, 30 Sep
-//    2026), so it was the one way out that lost work silently.
+//    and runs the action only on Discard. Without edits it just runs, so a
+//    Cancel never empties the form before anything could ask.
 // Two contexts on purpose: the ACTIONS are stable for the drawer's life, so a
 // component that only marks state never re-renders when the flag flips; the
 // FLAG lives apart, read only by what gates on it (a Save button). The split
-// is what stopped each save's markClean() from re-rendering a whole editor and
-// eating the keystroke being typed.
+// keeps each save's markClean() from re-rendering a whole editor and eating
+// the keystroke being typed.
 type DrawerActions = {
   markClean: () => void;
   markDirty: () => void;
@@ -83,8 +81,8 @@ const DrawerActionsContext = createContext<DrawerActions>(NOOP_ACTIONS);
 
 // A picker that changes by a click (a menu, a stepper, a calendar, a switch)
 // fires no input event for the content area to hear, so a form whose only
-// change was one of them kept its Save greyed out (found in Ecole's copy, 23
-// Sep 2026). They report the change here instead. A panel whose choices are a
+// change was one of them would keep its Save greyed out. They report the
+// change here instead. A panel whose choices are a
 // draft rather than unsaved work (the filter drawer) opts out with DirtyExempt.
 const DirtyExemptContext = createContext(false);
 export function DirtyExempt({ children }: { children: React.ReactNode }) {
@@ -202,7 +200,7 @@ export function Drawer({
   const [dirty, setDirty] = useState(false);
   // What "Discard" should do — leave the drawer, or let through the
   // navigation the guard held back. One flag, one dialog, one answer for all
-  // four ways out (Damine, 28 Aug 2026).
+  // four ways out.
   const [pending, setPending] = useState<(() => void) | null>(null);
   const markClean = useCallback(() => setDirty(false), []);
   const markDirty = useCallback(() => setDirty(true), []);
@@ -359,8 +357,8 @@ export function Drawer({
               // also intercepts. Walking softly from it to a record stacks
               // the record's drawer over it, and the next refresh refetches
               // this page as its intercepted twin, which doesn't match: Next
-              // reloads the page and drops any action in flight (Elite Touch,
-              // 23 Sep 2026). A document load lands on the record's own twin.
+              // reloads the page and drops any action in flight. A document
+              // load lands on the record's own twin.
               if (aimed && closeHref) window.location.replace(aimed);
               else if (target) router.replace(target);
               // One move, not two backs in a row: a second popstate racing
@@ -370,8 +368,8 @@ export function Drawer({
             }
           }}
           className={cn(
-            // Opens on the iOS drawer curve and closes on it too — Elite Touch
-            // closed on an ease-in, which waits at the start of the move.
+            // Opens on the iOS drawer curve and closes on it too: a close that
+            // eases in waits at the start of the move.
             "kit fixed inset-y-0 end-0 flex w-full flex-col bg-ground pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none data-[state=open]:animate-drawer-in data-[state=closed]:animate-drawer-out",
             size === "form" ? "max-w-[640px]" : "max-w-[1160px]",
             z,
@@ -412,8 +410,7 @@ export function Drawer({
                   {header.sub ? <p className="mt-0.5 truncate text-[13px] text-quiet">{t(header.sub)}</p> : null}
                 </div>
               </div>
-              {/* The rooms strip sits centred between the title and the seats
-                  (Damine, 23 Aug 2026: "must be centered"). */}
+              {/* The rooms strip sits centred between the title and the seats. */}
               {header.tabs && !header.tabsUnder ? (
                 <div className="order-last basis-full @[1080px]:order-none @[1080px]:flex @[1080px]:flex-1 @[1080px]:basis-0 @[1080px]:justify-center">
                   {header.tabs}
@@ -461,8 +458,8 @@ export function Drawer({
               onScroll={measureEdges}
               // Bubble phase, never capture: a state update in the capture
               // phase makes React flush and restore every controlled value to
-              // the DOM BEFORE the field's own onChange reads it — the first
-              // keystroke in a fresh drawer vanished (Elite Touch, 23 Aug 2026).
+              // the DOM BEFORE the field's own onChange reads it, and the
+              // first keystroke in a fresh drawer vanishes.
               onInput={(e) => {
                 const target = e.target as HTMLElement;
                 // A nested drawer renders in its own portal but is a React
@@ -486,7 +483,7 @@ export function Drawer({
                     {/* A drawer opened over a record (a child over its family)
                         is a React child of that record, so it would inherit
                         the record's view-mode lock and open behind a "switch
-                        to edit" sheet. Its own form starts unlocked (Ecole). */}
+                        to edit" sheet. Its own form starts unlocked. */}
                     {controlled ? <RecordEditingProvider initial>{children}</RecordEditingProvider> : children}
                   </DrawerHeaderContext.Provider>
                 </DrawerDirtyValueContext.Provider>

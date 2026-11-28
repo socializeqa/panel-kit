@@ -5,7 +5,7 @@ import { Tx } from "./panel-provider";
  * anything else (a number, an element, nothing) passes through as it was.
  * Safe on data — a family's name matches no English key and stays itself.
  * No "use client" on purpose: the kit's server-safe pieces (the table, the
- * cards) call it while rendering on the server. Ecole's panel, 23 Sep 2026.
+ * cards) call it while rendering on the server.
  */
 export function tx(node: React.ReactNode): React.ReactNode {
   return typeof node === "string" && /[A-Za-z]/.test(node) ? <Tx>{node}</Tx> : node;

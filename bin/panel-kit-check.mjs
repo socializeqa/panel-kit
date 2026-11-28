@@ -2,10 +2,9 @@
 /**
  * panel-kit-check — is this panel still on the kit, and on the house rules?
  *
- * One checker for every panel, merged from the three that grew apart:
- * Elite Touch's style guard (a hand-rolled copy of a shared shape), the
- * Señorritas additions (no all-caps, no typed colour, no browser popups) and
- * Socialize's unity audit (counts per file that may only fall). Each app sets
+ * One checker for every panel: a hand-rolled copy of a shared shape, the
+ * house rules (no all-caps, no typed colour, no browser popups) and counts
+ * per file that may only fall. Each app sets
  * it up in a panel-kit.config.mjs at its root — what to scan, where its
  * shared shapes live, which rules are on, and every exemption with its reason.
  *
@@ -39,9 +38,9 @@ const ms = (token) => {
   return m ? Number(m[1]) : null;
 };
 
-// Elite Touch's set rules: a set of utilities that may only meet in the kit's
-// own file. Set inclusion, not a literal: an inserted `shrink-0` walked past
-// the first version of this guard while 36 hand-typed panel shells piled up.
+// The set rules: a set of utilities that may only meet in the kit's own file.
+// Set inclusion, not a literal, so an inserted `shrink-0` cannot walk a
+// hand-typed panel shell past the guard.
 const shape = (id, what, all, some = []) => ({
   id,
   what,
@@ -91,7 +90,7 @@ export const RULES = [
   {
     // The brand is an accent, never a surface: a full fill belongs to the
     // kit's buttons, its switch, its solid tile, its count bubble and its
-    // selected pill (Damine: lime on a big surface hurts the eyes).
+    // selected pill: lime on a big surface hurts the eyes.
     id: "brand-slab",
     what: "a brand fill outside the kit's own buttons and pills — the brand is an accent, never a surface",
     kind: "class",
@@ -200,8 +199,7 @@ export const RULES = [
   {
     // Every list fits its screen, which takes BOTH halves: `fill` stretches
     // it to the floor, and the page asks for only the rows that fit. One
-    // without the other scrolls or leaves a blank band (Elite Touch: six
-    // pages had drifted, my-jobs worst of all).
+    // without the other scrolls or leaves a blank band.
     id: "table-fills-screen",
     what: "a DataTable without `fill` and the measured page size (resolvePageAdaptive / resolvePageFromCookie / useAdaptiveRows)",
     kind: "file",
@@ -236,8 +234,8 @@ export const RULES = [
     test: /type=["']checkbox["']/g,
   },
   {
-    // A drawer or a dialog put together from Radix by hand drifts from the
-    // other thirty (Socialize's audit of 19 Sep 2026).
+    // A drawer or a dialog put together from Radix by hand drifts from all
+    // the others.
     id: "hand-drawer",
     what: "a dialog built on Radix by hand — use Drawer, ConfirmDialog, PromptDialog or PickDialog",
     kind: "code",
@@ -246,7 +244,7 @@ export const RULES = [
   },
   {
     // What a server component reads must not come from a client module: it
-    // arrives as a reference, cn() drops it, and nothing errors (Elite Touch).
+    // arrives as a reference, cn() drops it, and nothing errors.
     id: "client-exports-class",
     what: 'a class string exported from a "use client" module — it reaches a server component as a reference',
     kind: "file",
@@ -256,7 +254,7 @@ export const RULES = [
       return [...text.matchAll(/^export const [A-Z][A-Z0-9_]* = (?:["'`]|cn\()/gm)].map((m) => m.index);
     },
   },
-  // ── The brain rules (Socialize's unity audit). Off by default: they
+  // ── The brain rules. Off by default: they
   // name an app's own homes, so an app turns on the ones it has.
   {
     id: "date-format",
@@ -288,7 +286,7 @@ export const RULES = [
   },
   {
     // A write a row rule refused is no error and no rows: without the row
-    // read back it reported "saved" with nothing saved (Socialize, Sep 2026).
+    // read back it reports "saved" with nothing saved.
     id: "raw-write",
     what: "a database write whose row is never read back (.select() on the end)",
     kind: "code",

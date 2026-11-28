@@ -13,7 +13,7 @@ import { useDismiss } from "./use-dismiss";
 // on the seat and the newest lines under it. It wears the header menus' dress
 // (HeaderMenu): the same seat, the same dropped panel growing from it. What
 // counts as new, where the lines come from and how they arrive live is the
-// panel's own (Lucce: new requests and sign-ups, live through Supabase), so
+// panel's own (new requests and sign-ups, live through Supabase, say), so
 // it hands the bell the lines, the count and what to do on open and on
 // "Mark all as read". It goes in PanelProvider's `tools` seat.
 

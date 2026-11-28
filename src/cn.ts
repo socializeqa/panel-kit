@@ -6,7 +6,6 @@ import { extendTailwindMerge } from "tailwind-merge";
 // the menu loses its shadow to whichever the stylesheet printed last; and
 // `cn("bg-surface", "bg-brand")` keeps both, so a lit seat stays white. Every
 // name kit.css adds is taught here.
-// Ported from Señorritas' kit/cn.ts (which taught it ET's shadow names).
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {

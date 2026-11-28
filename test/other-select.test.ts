@@ -3,9 +3,8 @@ import { othersBoxText } from "../src/other-select";
 
 // "Others — type your own" opens a box, and what the office types there IS the
 // value. The box has to keep every character, even when the text on the way
-// is also a word on the list. Elite Touch's test; the list is its people
-// editor's designations (lib/admin/contact-designation.ts), written out here
-// because the kit carries no business lists.
+// is also a word on the list. The list is a people editor's designations,
+// written out here because the kit carries no business lists.
 const LIST: readonly string[] = [
   "Representative",
   "Tenant",

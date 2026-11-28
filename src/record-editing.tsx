@@ -10,8 +10,7 @@ import { FormBar } from "./record";
 
 // A record opens read-only; the pencil seat in the drawer header (between ⋯
 // and close) unlocks its form. The form reads useRecordEditing() to lock its
-// fields and hide its Save bar (Damine, 23 Aug 2026: "use the shared component
-// for header we made with the edit button").
+// fields and hide its Save bar.
 interface RecordEditing {
   editing: boolean;
   setEditing: (on: boolean) => void;
@@ -21,8 +20,8 @@ interface RecordEditing {
   nudged: boolean;
   nudge: () => void;
   settle: () => void;
-  /** What the view bar calls the record — Elite Touch's office says "file";
-   *  a room names its own ("booking"). */
+  /** What the view bar calls the record ("file" by default); a room names
+   *  its own ("booking"). */
   noun: string;
   /** Whether this person may change the record at all: without it the view bar only says so. */
   canEdit: boolean;
@@ -94,7 +93,7 @@ export function EditSeat({ editing, onEdit }: { editing: boolean; onEdit: () => 
 // The locked body of a record in view mode. A clear sheet sits over the fields
 // so nothing underneath can be touched — not a text box, not a map drag, not a
 // fold. The footer is ALWAYS there in view mode — "viewing — switch to edit"
-// with its one button (Damine, 24 Aug 2026) — and a tap on the locked fields
+// with its one button — and a tap on the locked fields
 // gives it a small bounce so the eye finds the way in. The sheet lifts and the
 // Save bar rises in its place the moment editing starts.
 export function LockedFields({

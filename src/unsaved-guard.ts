@@ -3,18 +3,15 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
-// The one guard on unsaved work in the panel (Damine, 28 Aug 2026, after a
-// panel user's "the quotation keeps closing and we lose everything, there is no autosave").
+// The one guard on unsaved work in the panel.
 //
-// The drawer has always asked before its OWN close (the X, Esc, a click on the
-// overlay). Nothing asked before a NAVIGATION — and every record editor here
-// IS a route, so a two-finger swipe on a trackpad, the mouse's back button,
-// the sidebar, or one of the record's own links (the request number and the
-// customer name sit at the top of every quote) walked out of a half-typed
-// quote with no prompt at all. The browser-level half of the guard lived in
-// RecordForm, so the 22 forms built on it were safe from F5 while the money
-// editors that hand-roll their own form — quotes, invoices, contracts — were
-// not. Two half-brains, four exits, two of them open.
+// The drawer asks before its OWN close (the X, Esc, a click on the overlay),
+// but every record editor here IS a route, so a NAVIGATION leaves it too: a
+// two-finger swipe on a trackpad, the mouse's back button, the sidebar, or one
+// of the record's own links (the request number and the customer name sit at
+// the top of every quote). A guard kept in RecordForm alone would leave the
+// editors that hand-roll their own form — quotes, invoices, contracts — open
+// to a refresh.
 //
 // So all four exits live here, and the two hosts call it: Drawer (every record
 // editor in every room — the @drawer intercepts and the hard-load twin both
@@ -23,7 +20,7 @@ import { useRouter } from "next/navigation";
 //
 // Back/forward is the awkward one: there is no web API that can block it.
 // The Navigation API's own docs say "cancellation of traverse navigations is
-// not yet implemented" (read 28 Aug 2026), and beforeunload does not fire on a
+// not yet implemented", and beforeunload does not fire on a
 // same-document history move. The only lever left is to park a duplicate
 // history entry while there is unsaved work: the first press back lands on a
 // copy of the page we are already on, so nothing changes on screen, and we ask

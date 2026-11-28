@@ -7,9 +7,8 @@ import { cn } from "./cn";
 import { IconTile, IndexTile } from "./icon-tile";
 import { usePanel } from "./panel-provider";
 
-// The panel's own "how to use", for the people who run the business (X
-// Capital, 4 Oct 2026: Damine wanted a guide in the panel and a README "so we
-// know how it works"). The app writes the words as plain data, a section per
+// The panel's own "how to use", for the people who run the business. The
+// app writes the words as plain data, a section per
 // room; the kit draws them the same way in every panel, shows each person only
 // what their role can do, and prints them as the PDF a new hire is sent.
 //
@@ -125,8 +124,8 @@ function Shot({ shot, className }: { shot: HelpShot; className?: string }) {
 }
 
 /**
- * One part of a section, on the guide's one grid (Damine, 4 Oct 2026: "not
- * professionally aligned"): its title across the top, then two columns, five
+ * One part of a section, on the guide's one grid: its title across the top,
+ * then two columns, five
  * to seven, that start on the same line, and everything in the second column
  * starts on the same edge, part after part:
  *
@@ -263,14 +262,14 @@ export function HelpGuide({ sections, intro }: { sections: HelpSection[]; intro?
     .filter((section) => section !== null);
 
   return (
-    // The guide takes the whole width of the page (Damine, 4 Oct 2026: "must
-    // be full width"). On a wide screen the contents stand in their own card
+    // The guide takes the whole width of the page. On a wide screen the
+    // contents stand in their own card
     // beside it, their top on the first section's top; each part puts its
     // picture beside its steps once the card is wide enough to hold both.
     <div className="flex w-full items-start gap-6 pb-10 print:block print:pb-0">
       {/* The contents card stands the full height of the screen and stays as
-          the guide scrolls (Damine, 4 Oct 2026: "full height ... and centered
-          vertically"): the same gap above and below it as the page's own, its
+          the guide scrolls, centred top to bottom: the same gap above and
+          below it as the page's own, its
           word at the head and the rooms in the middle, like the rail's menu.
           The page's 20 px gap at both ends is the shell's content padding. */}
       <nav ref={contentsRef} aria-label={t("Contents")} className="sticky top-5 hidden w-60 shrink-0 lg:block print:hidden">

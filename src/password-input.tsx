@@ -7,7 +7,6 @@ import { usePanelT } from "./panel-provider";
 
 // A password box with its own show / hide eye: the one shape for every door
 // that asks for a password, so signing in and setting one feel the same.
-// X Capital's components/admin/password-input.tsx.
 export function PasswordInput(props: Omit<React.ComponentProps<"input">, "type">) {
   const t = usePanelT();
   const [show, setShow] = useState(false);

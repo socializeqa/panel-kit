@@ -12,9 +12,8 @@ import { usePanelPathname } from "./use-panel-pathname";
 
 // The drawer's close, in the top bar, on a record opened as a full page (a
 // refresh or a pasted link to /<room>/<id>). It returns to wherever the
-// record was opened from — its filtered list (Elite Touch, 18 Aug 2026:
-// re-picking the filter after every job), or the dashboard row that opened
-// it (12 Sep: back to the dashboard, not to a bare list). Going back through
+// record was opened from — its filtered list, so nobody re-picks the filter
+// after every record, or the dashboard row that opened it. Going back through
 // history keeps the filters and the scroll; the bare link to the room stays
 // for a fresh tab. Renders nothing off a record page. An app seats it in
 // PanelProvider `tools`.

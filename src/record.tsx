@@ -161,8 +161,8 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h3 className="text-[12px] font-semibold text-quiet">{tx(children)}</h3>;
 }
 
-// The micro-label, anywhere outside a form section — Elite Touch's audit found
-// 15 hand-typed variants; these are the two. "md" is SectionTitle's spec,
+// The micro-label, anywhere outside a form section, in two sizes. "md" is
+// SectionTitle's spec,
 // "sm" the meta label MetaRow uses.
 export function Eyebrow({
   size = "md",

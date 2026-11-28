@@ -9,9 +9,8 @@ import { CountPill } from "./status-badge";
 
 // The one log grammar for a drawer's foot: a tinted band riding above the
 // sticky action bar — the eyebrow and a count, the newest few rows in view and
-// the rest one tap away. A send history and a version trail both wear it (they
-// were two copies; Damine, 24 Aug 2026: one component, same logic
-// everywhere). Rows come built, so a server component can hand them in; this
+// the rest one tap away. A send history and a version trail both wear it, one
+// component with the same logic everywhere. Rows come built, so a server component can hand them in; this
 // shell only folds them.
 const PREVIEW = 4;
 

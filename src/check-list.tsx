@@ -11,7 +11,7 @@ export type CheckItem = { id: string; label: string; meta?: string };
 // filter shows, archive a batch): each row a tick and its name, All and None
 // on top, the count of what is ticked. Ticks are the kit's own, not the
 // browser's box, so they look the same in every panel and every light, and a
-// screen reader hears each as a checkbox. X Capital's bulk let-go, 4 Oct 2026.
+// screen reader hears each as a checkbox.
 export function CheckList({
   items,
   picked,

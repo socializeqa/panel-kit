@@ -11,7 +11,7 @@ import { usePanelT } from "./panel-provider";
 // save") without owning its own status UI. The viewport is a live region, so
 // a screen reader hears what a sighted person sees.
 //
-// "info" (Señorritas) is news rather than an outcome — a booking that arrived
+// "info" is news rather than an outcome — a booking that arrived
 // on its own over the live feed — so it wears the info dot, not success.
 type Variant = "success" | "error" | "info";
 

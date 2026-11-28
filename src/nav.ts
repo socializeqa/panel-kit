@@ -3,15 +3,14 @@ import type { LucideIcon } from "lucide-react";
 /**
  * The panel's rooms. The app hands its list to PanelProvider; the rail draws
  * it, and the header and the drawer read it to name the room a page belongs
- * to. Elite Touch's shape (lib/admin/nav.ts), with the matching rule
- * Señorritas settled on: the longest room that owns a path wins, so a nested
- * room resolves to itself.
+ * to. The longest room that owns a path wins, so a nested room resolves to
+ * itself.
  */
 export interface NavItem {
   href: string;
   label: string;
   Icon: LucideIcon;
-  /** The capability a person needs to see this room (Elite Touch's areas). */
+  /** The capability a person needs to see this room. */
   cap?: string;
   /** A live count beside the room — bookings waiting for a reply. */
   count?: number;
