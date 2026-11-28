@@ -11,7 +11,6 @@ import {
   Hourglass,
   Languages,
   MailOpen,
-  Phone,
   ScanText,
   Send,
   StickyNote,
