@@ -5,10 +5,9 @@ the top bar), the drawers, the lists, the fields, the dialogs and the toast,
 the house rules for how they look and move, and a checker that keeps a panel
 on them.
 
-It began as Elite Touch's panel. Señorritas, X Capital and Ecole each copied
-it, and each copy drifted (X Capital kept 37 of 58 files identical, Ecole 7 of
-64). This is the one copy they move back onto. Where each piece came from is in
-[SEED.md](SEED.md).
+It began as Elite Touch's panel, which other team apps had each copied and
+changed; this is the one copy every panel shares. Where each piece came from is
+in [SEED.md](SEED.md).
 
 **Panels share how they work, not their colours or fonts.** The kit brings the
 shapes, the behaviour, the motion and the words. Each app brings its own brand
@@ -25,7 +24,7 @@ it with the app.
 - **No monospace.** `font-mono` points at the panel's own face; figures line up
   with `tabular-nums`.
 - **No all-caps.** Labels are sentence case, everywhere.
-- **Motion, to Emil Kowalski's standard** (the team's bar since September 2026):
+- **Motion, to Emil Kowalski's standard** (the team's bar):
   under 300ms; never `ease-in`, never `transition-all`; only transform and
   opacity move; a colour may fade on hover in 150ms or less. Nothing grows from
   `scale(0)` — a menu starts at 0.98, a dialog at 0.96, with a fade. Anything
@@ -45,7 +44,7 @@ it with the app.
 
 ```bash
 pnpm add github:socializeqa/panel-kit#v0.1.0
-# Elite Touch (npm): npm install github:socializeqa/panel-kit#v0.1.0
+# an npm app: npm install github:socializeqa/panel-kit#v0.1.0
 ```
 
 The kit's peers are the app's own: `next` 16.2+, `react` 19.2+, `lucide-react`,
@@ -115,7 +114,7 @@ worked out so nothing ships unreadable. No colour (or a bad one) returns
 `undefined` and the house lime stays.
 
 `kit` on `<html>` suits an app that is only a panel. An app with a website
-beside its panel (Señorritas) leaves it off: the Shell, every kit popup and
+beside its panel leaves it off: the Shell, every kit popup and
 `DoorPage` carry the class themselves, so nothing of the kit touches the site.
 
 ### 5. Fonts
@@ -126,8 +125,8 @@ A panel that speaks Arabic sets `--font-panel-arabic` too; it takes over under
 
 ### 6. PanelProvider
 
-Everything the kit used to import from an app — the rooms, the lists, the
-permissions, the host, the logo, the translator — it now reads from one
+Everything the kit needs from an app — the rooms, the lists, the
+permissions, the host, the logo, the translator — it reads from one
 provider. The rooms carry their icons and `can` is a function, and neither can
 cross from a server component, so the app writes one client module:
 
@@ -275,7 +274,7 @@ kit's; the server actions are the app's, and they read the same rules from
 - **Forgot password** answers the same whether the login exists or not.
 
 Give `user.href` to the provider and the name at the rail's foot opens the
-person's own account (X Capital: their password).
+person's own account (to set a new password, say).
 
 ### 12. The hiring rooms
 
@@ -336,7 +335,7 @@ viewport reaching the phone's edges:
 <PanelProvider
   tabs={["/", "/tasks", "/calendar", "/hiring"]}   // paths in `nav`; four at most
   quick={[{ label: "New task", href: "/tasks?new=1", Icon: ListPlus, cap: "add_tasks" }, …]}
-  install={{ name: "Inception" }}                   // the home-screen tip, once
+  install={{ name: "Office" }}                      // the home-screen tip, once
   …
 >
 // app/layout.tsx
@@ -470,16 +469,18 @@ clash, a drive that doesn't fit and someone booked while away.
 | | |
 |---|---|
 | **Phone** | `phone-bar`, `install-tip`, `use-drag`, `use-swipe-turn`, `gesture`, `device`, `contact`, `contact-doors`, `brand-glyphs`, `file-button`, `pill-tabs`, `initials` |
-| **Shell** | `shell`, `panel-provider`, `nav`, `page-header-context` (PageMeta), `back-door`, `nav-memory`, `collapse-button`, `new-record-button`, `header-control`, `header-fold`, `lights-toggle`, `use-panel-pathname`, `number-wheel-guard`, `rows-calibrator`, `refresh-if-stale`, `door-page`, `door-forms`, `grain` |
-| **Lists** | `data-table`, `stage-tabs`, `list-config`, `list-controls` (search, filter, sort, the chips), `filter-drawer`, `list-options-context`, `page-size`, `page-size-server`, `link-row`, `row-actions`, `row-menu`, `decision-bar` |
-| **Records** | `drawer`, `drawer-header`, `drawer-tabs`, `record`, `record-fields` (Section), `record-form`, `record-editing`, `record-route`, `stage-walk`, `unsaved-guard`, `delete-button`, `save-button`, `use-action-success`, `foot-log`, `event-trail`, `pdf-link` |
+| **Shell** | `shell`, `panel-provider`, `nav`, `page-header-context` (PageMeta), `back-door`, `nav-memory`, `collapse-button`, `new-record-button`, `header-control`, `header-fold`, `notification-bell`, `lights-toggle`, `use-panel-pathname`, `number-wheel-guard`, `rows-calibrator`, `refresh-if-stale`, `grain` |
+| **Doors** | `door-page`, `door-forms`, `door-server`, `staff-door`, `two-step`, `password-input`, `socialize-mark` |
+| **Lists** | `data-table`, `click-row`, `stage-tabs`, `list-config`, `list-controls` (search, filter, sort, the chips), `filter-drawer`, `list-options-context`, `page-size`, `page-size-server`, `link-row`, `row-actions`, `row-menu`, `check-list`, `decision-bar` |
+| **Records** | `drawer`, `drawer-header`, `drawer-tabs`, `record`, `record-fields` (Section), `record-form`, `record-editing`, `record-route`, `stage-walk`, `unsaved-guard`, `delete-button`, `save-button`, `use-action-success`, `foot-log`, `event-trail`, `pdf-link`, `reply-writer` |
 | **Calendar** | `calendar` (the room), `calendar-grid`, `calendar-month`, `calendar-list`, `calendar-side`, `calendar-context`, `meeting-drawer`, `phone-feed`, and pure: `calendar-time`, `calendar-layout`, `calendar-repeat`, `calendar-views`, `calendar-words`, `calendar-ics`, `due`; the look in `calendar.css` |
-| **Hiring** | `hiring-words`, `stage-chip`, `fit-chip`, `stage-mover`, `candidate-file`, `letter-composer`, `sent-letters`, `hiring-tools`, `candidate-columns`, `opening-form`, `opening-chip`, `opening-columns` |
-| **Fields** | `fields`, `select-menu`, `other-select`, `choice-pills`, `segmented`, `switch`, `number-stepper`, `date-field`, `time-field`, `phone-field`, `password-input`, `note-box`, `grab-resize`, `caret-safe`, `joined-row`, `media-drop-zone`, `photo-field`, `star-rating` |
+| **Hiring** | `hiring-words`, `stage-chip`, `fit-chip`, `stage-mover`, `candidate-file`, `interview-card`, `interview-columns`, `letter-composer`, `sent-letters`, `hiring-tools`, `candidate-columns`, `opening-form`, `opening-chip`, `opening-columns` |
+| **Fields** | `fields`, `select-menu`, `other-select`, `choice-pills`, `segmented`, `switch`, `number-stepper`, `date-field`, `time-field`, `phone-field`, `note-box`, `grab-resize`, `caret-safe`, `joined-row`, `media-drop-zone`, `photo-field`, `photo-list`, `reorder-list`, `star-rating` |
 | **Feedback** | `modal` (ConfirmDialog, PromptDialog, PickDialog, Sheet), `toast`, `hint`, `empty-state`, `panel-loader`, `load-error` |
 | **Guide** | `help-guide` (HelpGuide, HelpPrintSeat): the panel's own "how to use", a section per room, each person seeing only what their role can do; `PanelProvider` `help` puts a "?" on every room's top bar |
 | **Figures** | `stat-tile`, `stat-strip`, `figure`, `meter`, `status-badge`, `icon-tile`, `icon-btn`, `seat-strip` |
-| **Helpers** | `classes`, `cn`, `brand`, `format`, `tx`, `action-result`, `use-dismiss`, `staff-door` |
+| **Helpers** | `classes`, `cn`, `brand`, `format`, `translate`, `tx`, `action-result`, `use-dismiss` |
+| **Styles** | `kit.css`, `calendar.css` |
 
 ## Working on the kit
 
@@ -495,7 +496,7 @@ in the kit's source. CI runs all of it.
 
 **Never give the package a `build`, `prepare`, `prepack`, `postinstall` or
 `install` script.** npm prepares any git dependency that has one by running a
-full install of its dev tools inside the app's install; that kept Elite
-Touch's CI red in September 2026. A test holds the line.
+full install of its dev tools inside the app's install, where a new major of
+one of them can turn the app's CI red. A test holds the line.
 
 A release is a tag (`v0.1.0`) and a CHANGELOG entry; apps pin the tag.
