@@ -3,14 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowDown, ArrowUp, ArrowUpDown, Check, ListFilter, Search, SlidersHorizontal, X } from "lucide-react";
-import { CTRL_BTN, CTRL_LABEL, iconBtnClass, MENU_ITEM, MENU_LABEL, MENU_PANEL } from "./classes";
+import { CTRL_BTN, CTRL_LABEL, iconBtnClass, MENU_ITEM } from "./classes";
 import { cn } from "./cn";
 import { FilterDrawer } from "./filter-drawer";
-import { ActiveDot, HeaderMenu } from "./header-control";
+import { ActiveDot, HeaderMenu, HeaderMenuSeat } from "./header-control";
 import type { FilterSection, ListConfig, SortOption } from "./list-config";
 import { useDynamicOptions, type DynamicOptions } from "./list-options-context";
 import { usePanel, usePanelT } from "./panel-provider";
-import { Eyebrow } from "./record";
 import { useDismiss } from "./use-dismiss";
 import { usePanelPathname } from "./use-panel-pathname";
 
@@ -44,30 +43,15 @@ function SortMenu({
   onSetDir: (value: "asc" | "desc") => void;
 }) {
   const t = usePanelT();
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-  const ref = useDismiss(open, close);
-
   return (
-    <div ref={ref} className="contents">
-      <button
-        type="button"
-        aria-label={t("Sort")}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        title={t("Sort")}
-        onClick={() => setOpen((o) => !o)}
-        className={CTRL_BTN}
-      >
-        <ArrowUpDown className="size-[18px]" strokeWidth={1.9} />
-        <span className={CTRL_LABEL}>{t("Sort")}</span>
-        {!isDefault && <ActiveDot />}
-      </button>
-      {open && (
-        <div role="menu" className={MENU_PANEL}>
-          <Eyebrow size="sm" className={MENU_LABEL}>
-            {t("Sort by")}
-          </Eyebrow>
+    <HeaderMenuSeat
+      icon={<ArrowUpDown className="size-[18px]" strokeWidth={1.9} />}
+      label="Sort"
+      marked={!isDefault}
+      sectionLabel="Sort by"
+    >
+      {() => (
+        <>
           {sorts.map((s) => {
             const active = activeSort === s.value;
             return (
@@ -105,9 +89,9 @@ function SortMenu({
               );
             })}
           </div>
-        </div>
+        </>
       )}
-    </div>
+    </HeaderMenuSeat>
   );
 }
 

@@ -23,6 +23,56 @@ export interface HeaderMenuOption {
   label: string;
 }
 
+// The seat every header dropdown opens from: the labelled icon button, and
+// under it the dropped panel with its section label. `marked` lights the dot;
+// `children` gets `close`, for a pick that should shut the menu.
+export function HeaderMenuSeat({
+  icon,
+  label,
+  ariaLabel,
+  marked,
+  sectionLabel,
+  children,
+}: {
+  icon: ReactNode;
+  label: string;
+  ariaLabel?: string;
+  marked: boolean;
+  sectionLabel: string;
+  children: (close: () => void) => ReactNode;
+}) {
+  const t = usePanelT();
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const ref = useDismiss(open, close);
+
+  return (
+    <div ref={ref} className="contents">
+      <button
+        type="button"
+        aria-label={t(ariaLabel ?? label)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        title={t(label)}
+        onClick={() => setOpen((o) => !o)}
+        className={CTRL_BTN}
+      >
+        {icon}
+        <span className={CTRL_LABEL}>{t(label)}</span>
+        {marked && <ActiveDot />}
+      </button>
+      {open && (
+        <div role="menu" className={MENU_PANEL}>
+          <Eyebrow size="sm" className={MENU_LABEL}>
+            {t(sectionLabel)}
+          </Eyebrow>
+          {children(close)}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // A single-select dropdown in the header style: a labelled icon seat that
 // opens a radio list with an "All" reset at the top. onSet receives "" when
 // the person picks All, so the caller decides what clearing means.
@@ -46,51 +96,29 @@ export function HeaderMenu({
   allLabel?: string;
 }) {
   const t = usePanelT();
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-  const ref = useDismiss(open, close);
-
   return (
-    <div ref={ref} className="contents">
-      <button
-        type="button"
-        aria-label={t(ariaLabel ?? label)}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        title={t(label)}
-        onClick={() => setOpen((o) => !o)}
-        className={CTRL_BTN}
-      >
-        {icon}
-        <span className={CTRL_LABEL}>{t(label)}</span>
-        {current && <ActiveDot />}
-      </button>
-      {open && (
-        <div role="menu" className={MENU_PANEL}>
-          <Eyebrow size="sm" className={MENU_LABEL}>
-            {t(sectionLabel)}
-          </Eyebrow>
-          {[{ value: "", label: allLabel }, ...options].map((o) => {
-            const active = current === o.value;
-            return (
-              <button
-                key={o.value || "__all"}
-                type="button"
-                role="menuitemradio"
-                aria-checked={active}
-                onClick={() => {
-                  onSet(o.value);
-                  close();
-                }}
-                className={cn(MENU_ITEM, active ? "font-medium text-ink" : "text-ink/70")}
-              >
-                {t(o.label)}
-                {active && <Check className="size-4 text-brand-deep" strokeWidth={2.5} />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
+    <HeaderMenuSeat icon={icon} label={label} ariaLabel={ariaLabel} marked={Boolean(current)} sectionLabel={sectionLabel}>
+      {(close) =>
+        [{ value: "", label: allLabel }, ...options].map((o) => {
+          const active = current === o.value;
+          return (
+            <button
+              key={o.value || "__all"}
+              type="button"
+              role="menuitemradio"
+              aria-checked={active}
+              onClick={() => {
+                onSet(o.value);
+                close();
+              }}
+              className={cn(MENU_ITEM, active ? "font-medium text-ink" : "text-ink/70")}
+            >
+              {t(o.label)}
+              {active && <Check className="size-4 text-brand-deep" strokeWidth={2.5} />}
+            </button>
+          );
+        })
+      }
+    </HeaderMenuSeat>
   );
 }

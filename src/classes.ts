@@ -3,18 +3,17 @@ import { cn } from "./cn";
 // ════════════════════════════════════════════════════════════════════════
 // Every class string the kit shares, in one module with no "use client".
 //
-// Elite Touch paid for this: a constant exported from a client file reaches a
-// server component as a client REFERENCE, not a string, and cn() silently
-// drops it — a server-rendered list lost its row buttons' styling with no
-// error anywhere. So the shapes a server component may read live here, and
+// A constant exported from a client file reaches a server component as a
+// client REFERENCE, not a string, and cn() silently drops it — a
+// server-rendered list loses its row buttons' styling with no error
+// anywhere. So the shapes a server component may read live here, and
 // the client modules import them from here and never re-export them.
 // (The checker's client-exports-class rule holds the kit to that.)
 // ════════════════════════════════════════════════════════════════════════
 
 // ── The one input box ─────────────────────────────────────────────────────
-// Every text input, select and textarea derives from this — Elite Touch's
-// audit found 16 competing field styles; this is the one they converged on.
-// "md" is the shared Input/Select size, "sm" a drawer's inline cell,
+// Every text input, select and textarea derives from this, so the panel has
+// one field style. "md" is the shared Input/Select size, "sm" a drawer's inline cell,
 // "compact" and "xs" the dense picker rows.
 // Every size types at 16px on a phone: an iPhone zooms the whole page into a
 // field whose text is smaller, the moment it is tapped. From sm up the box
@@ -34,10 +33,17 @@ export function fieldBox(size: FieldSize = "md"): string {
   );
 }
 
+// A field box that holds its own borderless input and seats (the date, time
+// and phone fields) wears the focus ring for the input inside it: lit while
+// its picker is open, in the danger tone while what is typed does not read.
+export const FIELD_SHELL = "flex items-center p-0 focus-within:border-brand-deep focus-within:ring-1 focus-within:ring-brand-deep/30";
+export const FIELD_SHELL_OPEN = "border-brand-deep ring-1 ring-brand-deep/30";
+export const FIELD_SHELL_BAD = "border-danger/60 focus-within:border-danger/60 focus-within:ring-danger/20";
+
 // ── The one button ────────────────────────────────────────────────────────
-// Elite Touch's audit counted 11 hand-rolled primary styles in 3 families;
-// these props absorb them. `emphasis="gradient"` is the decision-rail look,
-// `tone="ink"` the dark primary, `size="sm"` the compact rows.
+// Every button style is a prop of this one: `emphasis="gradient"` is the
+// decision-rail look, `tone="ink"` the dark primary, `size="sm"` the compact
+// rows.
 export interface ButtonLook {
   variant?: "primary" | "ghost" | "danger";
   emphasis?: "flat" | "gradient";
@@ -92,12 +98,11 @@ export const PILL_BUTTON = cn(
 );
 
 // ── Surfaces ──────────────────────────────────────────────────────────────
-// The one card shell — the audit found ~30 hand copies with 8 paddings.
+// The one card shell, so no card types its own padding.
 export const PANEL_SHELL = "rounded-panel border border-ink/10 bg-surface shadow-kit-panel";
 
-// The one floating surface — pickers, row menus, the calendar and the clock
-// (Elite Touch's POPOVER_SHELL, 28 Sep 2026: five components had typed it by
-// hand). It grows a hair from its trigger — Radix hands the origin to a
+// The one floating surface — pickers, row menus, the calendar and the clock.
+// It grows a hair from its trigger — Radix hands the origin to a
 // popover and to a select under two names, so both are read — on a strong
 // ease-out, and fades out quicker. It carries `kit` because a portal sits
 // outside the Shell.
@@ -161,8 +166,8 @@ export const CTRL_BTN = cn(
 export const CTRL_LABEL = "sr-only";
 // A header menu: dropped under the top bar at its end, in the popover's dress.
 // The bar is sticky, so it is the menu's frame: hung from its foot and its side
-// padding. Left to its place in the strip, a menu centred on the seat's line and
-// rose above the screen (the Sort menu's top sat 44px off it, Lucce, 26 Oct 2026).
+// padding. Left to its place in the strip, a menu centres on the seat's line and
+// can rise above the screen.
 export const MENU_PANEL = cn(
   PANEL_SHELL,
   "absolute end-4 top-full z-40 mt-1 w-56 origin-top-right p-1.5 shadow-kit-menu animate-menu-in sm:end-6 lg:end-8 rtl:origin-top-left",

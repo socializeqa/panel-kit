@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import { COUNTRIES, DEFAULT_COUNTRY, digits, format, parse, type Country } from "@socialize/team-kit/phone";
-import { fieldBox, iconBtnClass, POPOVER_SHELL } from "./classes";
+import { FIELD_SHELL, FIELD_SHELL_OPEN, fieldBox, iconBtnClass, POPOVER_SHELL } from "./classes";
 import { cn } from "./cn";
 import { CaretInput } from "./caret-safe";
 import { useMarkDrawerDirty } from "./drawer";
@@ -176,7 +176,7 @@ function CountrySelect({ iso, onSelect }: { iso: string; onSelect: (iso: string)
   );
 }
 
-// A country on its own — a guest's nationality (Señorritas). The same list as
+// A country on its own — a guest's nationality. The same list as
 // the dial code's, in the one field box: the flag and the country's name, or
 // the placeholder, and an × to clear it. Posts the country's NAME under
 // `name`, in the list's own spelling. A stored name the list does not know is
@@ -216,7 +216,7 @@ export function CountryField({
     <Popover.Root open={open} onOpenChange={setOpen}>
       {name ? <input type="hidden" name={name} value={current} /> : null}
       <Popover.Anchor asChild>
-        <div className={cn(fieldBox("md"), "flex items-center p-0", open && "border-brand-deep ring-1 ring-brand-deep/30", className)}>
+        <div className={cn(fieldBox("md"), "flex items-center p-0", open && FIELD_SHELL_OPEN, className)}>
           <Popover.Trigger
             id={id}
             className="flex min-w-0 flex-1 items-center gap-2.5 rounded-control py-2 pe-2 ps-3 text-start text-[14px] text-ink outline-none"
@@ -296,7 +296,7 @@ export function PhoneInput({
     <div
       className={cn(
         fieldBox("md"),
-        "flex items-center p-0 focus-within:border-brand-deep focus-within:ring-1 focus-within:ring-brand-deep/30",
+        FIELD_SHELL,
         className,
       )}
     >

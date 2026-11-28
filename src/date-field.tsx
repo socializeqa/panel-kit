@@ -4,7 +4,7 @@ import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { DayPicker } from "react-day-picker";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
-import { fieldBox, iconBtnClass, POPOVER_SHELL } from "./classes";
+import { FIELD_SHELL, FIELD_SHELL_BAD, FIELD_SHELL_OPEN, fieldBox, iconBtnClass, POPOVER_SHELL } from "./classes";
 import { cn } from "./cn";
 import { useMarkDrawerDirty } from "./drawer";
 import { PillButton } from "./fields";
@@ -80,7 +80,7 @@ export function maskTypedDate(next: string, prev: string): string {
 const SHORT = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
 /** Which days are closed — marked, not blocked. A room brings its own rule
- *  (Elite Touch reads its office calendar, Señorritas its closing days). */
+ *  (an office calendar, a restaurant's closing days). */
 export type ClosedDay = (iso: string) => boolean;
 
 // The panel's date field: the same box as every Input, typed into or picked
@@ -148,10 +148,11 @@ export function DateField({
         <div
           className={cn(
             fieldBox(size),
-            "flex items-center gap-2 p-0 focus-within:border-brand-deep focus-within:ring-1 focus-within:ring-brand-deep/30",
+            FIELD_SHELL,
+            "gap-2",
             size === "compact" && "h-9",
-            open && "border-brand-deep ring-1 ring-brand-deep/30",
-            draftBad && "border-danger/60 focus-within:border-danger/60 focus-within:ring-danger/20",
+            open && FIELD_SHELL_OPEN,
+            draftBad && FIELD_SHELL_BAD,
             className,
           )}
         >

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { Clock, X } from "lucide-react";
-import { fieldBox, iconBtnClass, POPOVER_SHELL } from "./classes";
+import { FIELD_SHELL, FIELD_SHELL_BAD, FIELD_SHELL_OPEN, fieldBox, iconBtnClass, POPOVER_SHELL } from "./classes";
 import { cn } from "./cn";
 import { useMarkDrawerDirty } from "./drawer";
 import { formatTime } from "./format";
@@ -100,9 +100,10 @@ export function TimeField({
         <div
           className={cn(
             fieldBox("md"),
-            "flex items-center gap-2 p-0 focus-within:border-brand-deep focus-within:ring-1 focus-within:ring-brand-deep/30",
-            open && "border-brand-deep ring-1 ring-brand-deep/30",
-            draftBad && "border-danger/60 focus-within:border-danger/60 focus-within:ring-danger/20",
+            FIELD_SHELL,
+            "gap-2",
+            open && FIELD_SHELL_OPEN,
+            draftBad && FIELD_SHELL_BAD,
             className,
           )}
         >
