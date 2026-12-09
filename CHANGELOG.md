@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.34 — 9 Dec 2026
+
+- Dev and fixture dependencies brought up to date (Next.js 16.5.1, team-kit v3.1.0, React 19.3.1); no change to what an app imports.
+- `RowsCalibrator` follows the list that is on the page now: after a search that found nothing swapped the list for an empty state and back, it kept watching the removed list, so turning a phone or resizing the window left the old page size. It keeps watching the page and moves to the new list.
+
 ## 0.1.33 — 26 Oct 2026
 
 Sentences the kit glued together before translating, so no word list could match them (found putting Lucce's panel into Romanian):

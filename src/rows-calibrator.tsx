@@ -96,27 +96,53 @@ export function RowsCalibrator() {
     // list and can wrap it onto a second line on a phone), and a resize or a
     // turned phone swaps the table for the cards. A burst of changes folds
     // into one measure. A drawer over the list leaves its box alone.
+    let watched: HTMLElement | null = null;
+    const watch = (body: HTMLElement) => {
+      if (body === watched) return;
+      if (watched) sized.unobserve(watched);
+      watched = body;
+      sized.observe(body);
+    };
     const sized = new ResizeObserver(() => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         const body = calibrate();
-        if (body) sized.observe(body);
+        if (body) watch(body);
       }, 150);
     });
-    // A list often loads behind a loader, so it is not in the page when this
-    // first runs: watch the page until one with rows appears.
-    const arrived = new MutationObserver(() => {
-      const body = listBody();
-      if (!body) return;
-      arrived.disconnect();
-      sized.observe(body);
+    // A list often loads behind a loader, and a search that finds nothing
+    // swaps it for an empty state, so the list on the page is not always the
+    // one being watched: keep watching the page, and move to whichever list
+    // with rows is there now. Checks fold into one per frame.
+    // Only a change that adds a list, or takes away the watched one, is
+    // looked at; a drawer or a menu opening leaves the scan alone.
+    const LIST = "[data-table-body], [data-card-body]";
+    const bringsList = (records: MutationRecord[]) =>
+      records.some((r) =>
+        Array.from(r.addedNodes).some((n) => n instanceof Element && (n.matches(LIST) || n.querySelector(LIST) !== null)),
+      );
+    let frame = 0;
+    const arrived = new MutationObserver((records) => {
+      const lost = watched !== null && !watched.isConnected;
+      if (lost && watched) {
+        // An empty state stands in its place: let the old list go.
+        sized.unobserve(watched);
+        watched = null;
+      }
+      if (frame || !(lost || watched === null || bringsList(records))) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const body = listBody();
+        if (body) watch(body);
+      });
     });
     const body = listBody();
-    if (body) sized.observe(body);
-    else arrived.observe(document.body, { childList: true, subtree: true });
+    if (body) watch(body);
+    arrived.observe(document.body, { childList: true, subtree: true });
     return () => {
       arrived.disconnect();
       sized.disconnect();
+      window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
     // Per list: the layout persists across rooms, and each has its own rows.

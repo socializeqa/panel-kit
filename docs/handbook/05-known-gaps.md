@@ -67,15 +67,8 @@ drifted.
   tighten the baseline automatically when a count falls.
 - **No `engines` field.** Next 16 and React 19 set the floor, and CI runs a
   current Node. Open question: the lowest Node an app may run.
-- **The fixture and the dev dependency pin an old team-kit.** `devDependencies`
-  and `fixture/package.json` pin `@socialize/team-kit` at a version well below
-  what the apps now run, while the peer range is `>=2.0.0`. Tests and the
-  fixture never meet a newer team-kit. Open question: whether the kit's use of
-  `team-kit/phone` and `team-kit/money` holds across the whole peer range, and
-  whether the pin should follow the apps.
-- **Leftover lines in `pnpm-workspace.yaml`.** A `minimumReleaseAgeExclude` list
-  exists for one Next version, and the file's own comment says the lines do
-  nothing once that version is old enough and can go.
+- **Team-kit peer coverage.** The tests and fixture use the pinned version of
+  team-kit. CI does not test its phone helpers against the oldest supported peer.
 - **Tag types differ.** Of the tags, 15 are lightweight and 19 are annotated.
 
 ## Apps and the checker
