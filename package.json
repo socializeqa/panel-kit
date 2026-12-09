@@ -4,7 +4,7 @@
   "description": "The admin panel kit every Socialize Team panel shares: the shell, the drawers, the lists, the fields and the house rules, shipped as TypeScript source.",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@11.20.0",
+  "packageManager": "pnpm@12.28.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/socializeqa/panel-kit.git"
